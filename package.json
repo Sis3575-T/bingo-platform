@@ -1,0 +1,33 @@
+{
+  "name": "bingo-platform",
+  "version": "0.1.0",
+  "description": "Modular monolith backend foundation for the Bingo Platform",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "dev:local": "node scripts/with-env.js local node --watch src/server.js",
+    "dev:neon": "node scripts/with-env.js neon node --watch src/server.js",
+    "start": "node src/server.js",
+    "start:local": "node scripts/with-env.js local node src/server.js",
+    "start:neon": "node scripts/with-env.js neon node src/server.js",
+    "migrate": "node src/db/migrate.js",
+    "migrate:local": "node scripts/with-env.js local node src/db/migrate.js",
+    "migrate:test:local": "node scripts/with-env.js test.local node src/db/migrate.js",
+    "migrate:neon": "node scripts/with-env.js neon node src/db/migrate.js",
+    "migrate:test:neon": "node scripts/with-env.js test.neon node src/db/migrate.js",
+    "test": "node --test",
+    "test:unit": "node --test",
+    "test:env": "node --test tests/env.test.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "pg": "^8.23.1"
+  }
+}
